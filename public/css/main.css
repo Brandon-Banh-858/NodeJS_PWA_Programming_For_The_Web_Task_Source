@@ -87,8 +87,33 @@
 #home-section2 img {
     width: calc(2 * min(200px, calc(20vw + 10px)));
     height: auto;
+    object-fit: cover;
 }
-#home-section2 p {
+#home-section2 div {
+    display: flexbox;
+}
+#home-section2 div p {
     padding-left: 18px;
-    font-size: 100%;
+    font-size: min(max(100%, 3vw), 40px);
+}
+#home-section2 div a {
+    margin-left: 18px;
+    font-size: min(30px, calc(10px + 1.4vw))
+}
+#home-section2 div a:hover {
+    margin-left: 23px;
+}
+
+.buttons {
+    font-size: 30px;
+    padding: 5px 5% 5px 5%;
+    border-color: black;
+    border-width: 2px;
+    border-style: solid;
+    border-radius: calc(5px + 0.35vw);
+    color: black;
+    text-decoration-line: none;
+}
+.buttons:hover {
+    padding: 3px calc(5% - 5px) 3px calc(5% - 5px);
 }
