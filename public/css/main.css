@@ -1,13 +1,21 @@
 
+/* #EBF1FF, #C6D8FF, #71A9F7, #6B5CA5, #5D5091 */
+
+/* #EBF1FF, #C6D8FF, #71A9F7, #3D8AF5, #0B5FD5 */
+
+body {
+    background-color: #EBF1FF;
+    font-family: "Huninn", 'Times New Roman', Times, serif;
+}
 
 
 #topnav {
+    background-color: #C6D8FF;
     display: flex;
-    background-color: #EBEBEB;
 }
 
 #topnav > div {
-    border-color: black;
+    border-color: #0B5FD5;
     border-width: 2px;
     border-style: solid;
     /* padding-top: min(calc(5vh - 10px), 15px);
@@ -25,19 +33,21 @@
 #topnav-links {
     padding: 0px;
     display: flex;
-    border-color: black;
+    border-color: #0B5FD5;
     border-width: 2px;
     border-left-width: 0px;
     border-style: solid;
     width: 100%;
+
 }
 #topnav-links > * {
+    background-color: #EBF1FF;
     padding-left: 5%;
     padding-right: 5%;
     padding-top: min(calc(5vh - 10px), 15px);
     padding-bottom: min(calc(5vh - 10px), 15px);
     margin: auto;
-    border-color: black;
+    border-color: #3D8AF5;
     border-width: 2px;
     border-style: solid;
     border-radius: calc(5px + 0.35vw);
@@ -49,6 +59,7 @@
 }
 
 #topnav-middlespace {
+    background-color: #C6D8FF;
     border: 0px;
     width: calc(30% - 150px);
 }
@@ -59,10 +70,14 @@
 
 #home-section1 {
     display: flex;
-    padding-top: 20px;
-    padding-bottom: 20px;
-    padding-left: 10px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    margin-left: 10px;
     height: min(200px, calc(20vw + 10px));
+    border-color: #C6D8FF;
+    border-radius: 10px;
+    border-width: 5px;
+    border-style: solid;
 }
 #home-section1 img {
     width: min(200px, calc(20vw + 10px));
@@ -88,6 +103,10 @@
     width: calc(2 * min(200px, calc(20vw + 10px)));
     height: auto;
     object-fit: cover;
+    border-color: #3D8AF5;
+    border-width: 3px;
+    border-style: solid;
+    border-radius: 3px;
 }
 #home-section2 div {
     display: flexbox;
@@ -100,9 +119,9 @@
     margin-left: 18px;
     font-size: min(30px, calc(10px + 1.4vw))
 }
-#home-section2 div a:hover {
+/* #home-section2 div a:hover {
     margin-left: 23px;
-}
+} */
 
 .buttons {
     font-size: 30px;
@@ -113,7 +132,79 @@
     border-radius: calc(5px + 0.35vw);
     color: black;
     text-decoration-line: none;
+    background-color: #C6D8FF;
 }
 .buttons:hover {
-    padding: 3px calc(5% - 5px) 3px calc(5% - 5px);
+    /* padding: 3px calc(5% - 5px) 3px calc(5% - 5px); */
+    background-color: #71A9F7;
+}
+
+
+
+/* Login Page */
+/* #EBF1FF, #C6D8FF, #71A9F7, #3D8AF5, #0B5FD5 */
+
+
+
+
+#logincentral {
+    margin: auto;
+    margin-top: 100px;
+    background-color: #C6D8FF;
+    width: 400px;
+    height: 100px;
+    border-color: #0B5FD5;
+    border-style: solid;
+    border-width: 3px;
+    border-radius: 10px;
+    text-align: center;
+    height: fit-content;
+    padding-bottom: 30px;
+}
+
+.formset {
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+.formelement {
+    /* margin: 0px 20% 0px 20%; */
+    width: 180px;
+    text-align: center;
+    background-color: #EBF1FF;
+    border-color: #3D8AF5;
+    border-style: solid;
+    border-width: 2px;
+    border-radius: 4px;
+}
+
+.formlabel {
+    /* margin: 0px 20% 0px 20%; */
+    display: block;
+    margin-bottom: 7px;
+}
+
+#formsubmit {
+    margin-top: 20px;
+    font-size: 22px;
+    width: 100px;
+    text-align: center;
+    /* background-color: #C6D8FF; */
+    border-color: #3D8AF5;
+    border-style: solid;
+    border-width: 2px;
+    border-radius: 4px;
+}
+
+#signin {
+    margin-top: 20px;
+    font-size: 22px;
+    width: 100px;
+    text-align: center;
+    /* background-color: #C6D8FF; */
+    border-color: #3D8AF5;
+    border-style: solid;
+    border-width: 2px;
+    border-radius: 4px;
 }
