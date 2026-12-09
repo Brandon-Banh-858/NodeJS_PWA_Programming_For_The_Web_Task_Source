@@ -71,8 +71,8 @@ app.post("/add.html", function (req, res) {
     );
   });
 });
-
-app.listen(5000, () =>
+console.log(path.join(__dirname, "public/main.html"))
+app.listen(3000, () =>
   console.log(
     "Server is running on Port 3000, visit http://localhost:3000/ or http://127.0.0.1:3000 to access your website"
   )
