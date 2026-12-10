@@ -26,7 +26,7 @@
             </nav>
         </nav> 
         <div id="logincentral">
-            <h3>Log In / Sign In</h1>
+            <h3>Log In</h1>
             <form id="loginform">
                 <div class="formset">
                     <label for="formfirstname" class="formlabel">Username</label>
@@ -36,12 +36,16 @@
                     <label for="formpassword" class="formlabel">Password</label>
                     <input type="text" placeholder="Input Password" class="formelement" id="formpassword" name="fpassword" minlength="8" size="20" required>
                 </div>
-                <input type="submit" value="Log In" class="buttons" id="formsubmit">
+                <input type="submit" value="Log In" class="buttons" id="loginsubmit">
+                <!-- <input type="submit" value="Sign In" class="buttons" id="signinsubmit"> -->
             </form>
-            <a href="#" class="buttons" id="signin">Sign In</a>
+            <a href="signin.html" class="buttons" id="swappage">Don't have an account? Sign in instead.</a>
         </div>
     </main>
+    <!-- scripts -->
     <script src="js/login.js"></script>
+    <script src="frontEndData.json"></script>
+
 </body>
 
 </html>

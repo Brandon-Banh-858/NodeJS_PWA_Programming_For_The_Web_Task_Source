@@ -1,0 +1,50 @@
+<html lang="en">
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="css/main.css" />
+    <title>Triva - Login</title>
+    <link rel="icon" type="image/x-icon" href="images/filled_circle.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <main>
+        <nav id="topnav">
+            <div>
+                <img src="images\filled_circle.png" alt="Triva Logo." id="top_logo" />
+            </div>
+            <nav id="topnav-links">
+                <div><a href="main.html">Home</a></div>
+                <div><a href="#">Quizzes</a></div>
+                <div id="topnav-middlespace"></div>
+                <div><a href="#">Projects</a></div>
+                <div><a href="login.html">Log In</a></div>
+            </nav>
+        </nav> 
+        <div id="logincentral">
+            <h3>Sign In</h1>
+            <form id="signinform">
+                <div class="formset">
+                    <label for="formfirstname" class="formlabel">Username</label>
+                    <input type="text" placeholder="Input Username" class="formelement" id="formfirstname" name="fusername" maxlength="20" minlength="3" size="20" required>
+                </div>
+                <div class="formset">
+                    <label for="formpassword" class="formlabel">Password</label>
+                    <input type="text" placeholder="Input Password" class="formelement" id="formpassword" name="fpassword" minlength="8" size="20" required>
+                </div>
+                <input type="submit" value="Sign In" class="buttons" id="signinsubmit">
+                <!-- <input type="submit" value="Sign In" class="buttons" id="signinsubmit"> -->
+            </form>
+            <a href="login.html" class="buttons" id="swappage">Have an account? Log in instead.</a>
+        </div>
+    </main>
+    <!-- scripts -->
+    <script src="js/login.js"></script>
+    <script src="frontEndData.json"></script>
+</body>
+
+</html>

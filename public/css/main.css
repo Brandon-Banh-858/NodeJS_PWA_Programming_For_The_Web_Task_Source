@@ -25,8 +25,8 @@ body {
 }
 
 #top_logo {
-    height: max(min(10vw,10vh), 15px);
-    width: max(min(10vw,10vh), 15px);
+    height: max(min(10vw,10vh), 53px);
+    width: max(min(10vw,10vh), 53px);
     align-self: center;
 }
 
@@ -42,8 +42,8 @@ body {
 }
 #topnav-links > * {
     background-color: #EBF1FF;
-    padding-left: 5%;
-    padding-right: 5%;
+    padding-left: max(5%, 25px);
+    padding-right: max(5%, 25px);
     padding-top: min(calc(5vh - 10px), 15px);
     padding-bottom: min(calc(5vh - 10px), 15px);
     margin: auto;
@@ -51,6 +51,7 @@ body {
     border-width: 2px;
     border-style: solid;
     border-radius: calc(5px + 0.35vw);
+    white-space: nowrap;
 }
 #topnav-links > * > * {
     color: black;
@@ -80,13 +81,13 @@ body {
     border-style: solid;
 }
 #home-section1 img {
-    width: min(200px, calc(20vw + 10px));
+    width: max(min(200px, calc(20vw + 10px)), 125px);
     height: auto;
 }
 #home-section1 h1 {
     padding-left: 30px;
     font-size: min(50px, calc(3vw + 10px));
-    width: calc(100vw - min(200px, calc(20vw + 10px)) - 30px - 10px);
+    width: max(calc(100vw - min(200px, calc(20vw + 10px)) - 30px - 10px), 350px);
     height: fit-content;
     margin-top: calc(min(200px, calc(20vw + 10px)) / 2 - calc(57.5px / 2));
     margin-bottom: calc(min(200px, calc(20vw + 10px)) / 2 - calc(57.5px / 2));
@@ -185,24 +186,35 @@ body {
     margin-bottom: 7px;
 }
 
-#formsubmit {
+#loginsubmit {
     margin-top: 20px;
     font-size: 22px;
     width: 100px;
     text-align: center;
-    /* background-color: #C6D8FF; */
     border-color: #3D8AF5;
     border-style: solid;
     border-width: 2px;
     border-radius: 4px;
 }
 
-#signin {
+#signinsubmit {
     margin-top: 20px;
     font-size: 22px;
     width: 100px;
     text-align: center;
-    /* background-color: #C6D8FF; */
+    padding-left: 15px;
+    border-color: #3D8AF5;
+    border-style: solid;
+    border-width: 2px;
+    border-radius: 4px;
+}
+
+#swappage {
+    margin-top: 20px;
+    font-size: 15px;
+    width: 100px;
+    text-align: center;
+    padding-left: 15px;
     border-color: #3D8AF5;
     border-style: solid;
     border-width: 2px;
