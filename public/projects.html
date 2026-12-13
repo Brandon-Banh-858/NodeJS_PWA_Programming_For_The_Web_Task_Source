@@ -1,0 +1,62 @@
+<html lang="en">
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self';"> -->
+    <link rel="stylesheet" href="css/main.css" />
+    <title>Triva</title>
+    <!-- <link rel="manifest" href="manifest.json" /> -->
+    <link rel="icon" type="image/x-icon" href="images/filled_circle.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+    <main>
+        <nav id="topnav">
+            <div>
+                <img src="images\filled_circle.png" alt="Triva Logo." id="top_logo" />
+            </div>
+            <nav id="topnav-links">
+                <div><a href="main.html">Home</a></div>
+                <div id="quiz_button"><a href="#">Quizzes</a></div>
+                <div id="topnav-middlespace"></div>
+                <div id="project_button"><a href="#">Projects</a></div>
+                <div id="login_button"><a href="login.html" class="insert_username">Log In</a></div>
+            </nav>
+        </nav> 
+        <div id="project-section1">
+            <!-- <div class="quiz_item">Quiz Name Here</div>
+            <div class="quiz_item">Quiz Name Here</div>
+            <div class="quiz_item">Quiz Name Here</div> -->
+            <div class="quiz_item buttons" id="createquiz"><button id="addquiz"><img src="images/plus_sign.png" alt="Plus sign."></button></div>
+        </div>
+        <!-- overlay -->
+        <div id="createquizoverlay">
+            <div id="shadow"></div>
+            <div class="overlay">
+                <h1>Create Quiz</h1>
+                <button id="cancelbutton"><img src="images/cancel_button.webp", alt="cancel button"></button>
+                <form id="createquizform">
+                    <div class="formset">
+                        <label for="formquizname" class="formlabel">Quiz Name</label>
+                        <input type="text" placeholder="Input Quiz Name" class="formelement" id="formfirstname" name="fquizname" maxlength="30" minlength="1" size="30" required>
+                    </div>
+                    <input type="submit" value="Confirm Creation" class="buttons" id="createquizsubmit">
+                </form>
+
+            </div>
+        </div>
+    </main>
+    <!-- scripts -->
+    <script src="js/local_storage_manager.js"></script>
+    <script src="js/project.js"></script>
+</body>
+
+</html>

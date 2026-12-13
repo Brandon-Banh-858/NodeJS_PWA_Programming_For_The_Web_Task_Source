@@ -8,9 +8,14 @@
 
 // const sqlite3 = require("sqlite3").verbose();
 import sqlite3 from "sqlite3";
+import Database from 'better-sqlite3';
+
+
 import fs from "fs";
 
 const db = new sqlite3.Database("database/data_source.db");
+const db_better = new Database("database/data_source.db");
+
 
 let main_string = "[{\n";
 let true_counter = 0;
@@ -228,7 +233,6 @@ db.all('SELECT * FROM contact_list', getrows_contactlist);
 
 
 
-
 // db.all("SELECT * FROM users", function (err, rows) {
 //   if (err) {
 //     throw err;
@@ -311,14 +315,15 @@ app.post("/add.html", function (req, res) {
 });
 
 
-function getRequiredData(data, table) {
-  var completion = false;
-  db.all("SELECT " + data + " FROM " + table, function reqData(err, rows){
-    if (err) {
-      throw err;
-    };
-    console.log(rows);
-  });
+function getRequiredData(data="", table="", type="None", extra1="", extra2="") {
+  if (type.toLowerCase() == "none") {
+    return db_better.prepare("SELECT " + data + " FROM " + table).all();
+  }
+  if (type.toLowerCase() == "where") {
+    return db_better.prepare("SELECT " + data + " FROM " + table + " WHERE " + extra1 + " = '" + extra2 + "'").all();
+  }
+  if (type.toLowerCase() == "custom")
+    return db_better.prepare(data).all();
 };
 
 
@@ -328,11 +333,26 @@ function getRequiredData(data, table) {
 // app.get("/api/login", async (req, res) => {})
 
 function logincheck(data) {
-  
+  var organised_data = data.split(",")
+  var list_of_usernames = getRequiredData("username", "users");
+  let confirm = false;
+  for (var username_list of list_of_usernames) {
+    if (username_list["username"] == organised_data[0]) {
+      confirm = true;
+    }
+  }
+  if (confirm == false) {
+    return false;
+  }
+  var password = getRequiredData("password", "users", "WHERE", "username", organised_data[0]);
+  if (password[0]["password"] == organised_data[1]) {
+    return true;
+  }
+  return false;
 }
 
 
-app.get("/api/login", async (req, res) => {
+app.get(`/api/login`, async (req, res) => {
   res.send(logincheck(
     req.query.logindata
   ));
@@ -341,9 +361,15 @@ app.get("/api/login", async (req, res) => {
 function signincheck(data) {
   //Send to database
   var organised_data = data.split(",")
-  getRequiredData("username", "users");
-  console.log("A");
-  // db.run("INSERT INTO users (username, password) VALUES (?, ?)", [organised_data[0], organised_data[1]]);
+  var list_of_usernames = getRequiredData("username", "users");
+  // console.log(organised_data);
+  for (let username_data of list_of_usernames) {
+    // console.log(username_data.username);
+    if (organised_data[0] == username_data.username) {
+      return false;
+    }
+  }
+  db.run("INSERT INTO users (username, password) VALUES (?, ?)", [organised_data[0], organised_data[1]]);
   return true;
 };
 
@@ -353,9 +379,56 @@ app.get(`/api/signin`, async (req, res) => {
   ));
 });
 
-// app.get(`/api/signin`, async (req, res) => {
-//   res.send("workingplease")});
+//Create Quizzes + duplicates
 
+function checkquizcreate(data) {
+  var organised_data = data.split("||||||||||||||||||||||||||||||||||||||||||||||||||");
+  var list_of_quizzes = getRequiredData("name", "quizzes");
+  var userid = getRequiredData("ID", "users", "where", "username", organised_data[1]);
+  for (let quiz_names of list_of_quizzes) {
+    if (organised_data[0] == quiz_names.name) {
+      return false;
+    }
+  }
+  db.run("INSERT INTO quizzes (name, user, published) VALUES (?, ?, 0)", [organised_data[0], userid[0]["ID"]]);
+  return true;
+
+}
+
+app.get(`/api/quizcreation`, async (req, res) => {
+  res.send(checkquizcreate(
+    req.query.quizcreatedata
+  ));
+});
+
+function quizdata(data) {
+  var list_of_quizzes = getRequiredData("SELECT quizzes.ID FROM quizzes INNER JOIN users ON quizzes.user=users.ID WHERE users.username = '" + data + "'", "", "custom");
+  var list_of_quizzes_string = "";
+  for (let quiz_names of list_of_quizzes) {
+    list_of_quizzes_string += quiz_names["ID"];
+    if ((list_of_quizzes.indexOf(quiz_names) + 1) != list_of_quizzes.length) {
+      list_of_quizzes_string += "||||||||||||||||||||||||||||||||||||||||||||||||||";
+    };
+  };
+  return list_of_quizzes_string;
+}
+
+app.get(`/api/quizdata`, async (req, res) => {
+  res.send(quizdata(
+    req.query.thequizdata
+  ));
+});
+
+function quiznamedata(data) {
+  var quiz_name = getRequiredData("SELECT name FROM quizzes WHERE ID = '" + data + "' ORDER BY ID DESC", "", "custom")
+  return quiz_name[0]["name"];
+}
+
+app.get(`/api/quiznamedata`, async (req, res) => {
+  res.send(quiznamedata(
+    req.query.thequiznamedata
+  ));
+});
 
 
 

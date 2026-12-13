@@ -2,17 +2,27 @@
 
 
 
-// alert(front_end_data[0]["email"]);
 
 function login(e) {
   e.preventDefault();
 
   var formData = new FormData(document.getElementById("loginform"));
-  let login_data = {};
+  let login_data = [];
   for (var pair of formData.entries()) {
-    login_data[pair[0]] = pair[1];
+    login_data.push(pair[1]);
   }
-  const loginvalues = fetch("/api/login=${login_data}");
+  const loginresults = fetch(`/api/login?logindata=${login_data.toString()}`);
+  loginresults.then(res => res.text()).then(res_text => {
+    if (res_text == "false") {
+      alert("This username does not exist or the password is incorrect.");
+    }
+    else {
+      console.log("success");
+      // acc details to localstorage
+      localStorage.setItem("username", login_data[0]);
+      window.location.href = "main.html";
+    }
+  })
 }
 
 function signin(e) {
@@ -24,7 +34,18 @@ function signin(e) {
     signin_data.push(pair[1]);
   }
   console.log(signin_data);
-  const signinvalues = fetch(`/api/signin?signindata=${signin_data.toString()}`);
+  const signinresults = fetch(`/api/signin?signindata=${signin_data.toString()}`);
+  signinresults.then(res => res.text()).then(res_text => {
+    if (res_text == "false") {
+      alert("The username '" + signin_data[0] + "' has already been taken! Please choose another username.");
+    }
+    else {
+      console.log("success");
+      // acc details to localstorage
+      localStorage.setItem("username", signin_data[0]);
+      window.location.href = "main.html";
+    };    
+  });
 }
 
 if (document.getElementById("loginform") != null) {

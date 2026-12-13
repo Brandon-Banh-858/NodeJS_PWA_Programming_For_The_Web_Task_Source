@@ -1,0 +1,41 @@
+<html lang="en">
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="css/main.css" />
+    <title>Triva - Login</title>
+    <link rel="icon" type="image/x-icon" href="images/filled_circle.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <main>
+        <nav id="topnav">
+            <div>
+                <img src="images\filled_circle.png" alt="Triva Logo." id="top_logo" />
+            </div>
+            <nav id="topnav-links">
+                <div><a href="main.html">Home</a></div>
+                <div id="quiz_button"><a href="#">Quizzes</a></div>
+                <div id="topnav-middlespace"></div>
+                <div id="project_button"><a href="#projects.html">Projects</a></div>
+                <div id="login_button"><a href="login.html" class="insert_username">Log In</a></div>
+            </nav>
+        </nav> 
+        <div id="profilecentral">
+            <h3 class="insert_username">___</h3>
+            <form id="logoutform">
+                <input type="submit" value="Log Out" class="buttons" id="logoutsubmit">
+            </form>
+        </div>
+    </main>
+    <!-- scripts -->
+    <script src="js/logout.js"></script>
+    <script src="js/local_storage_manager.js"></script>
+    <script src="js/unlog_error.js"></script>
+</body>
+
+</html>
