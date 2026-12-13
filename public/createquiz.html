@@ -1,0 +1,76 @@
+<html lang="en">
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self';"> -->
+    <link rel="stylesheet" href="css/main.css" />
+    <title>Triva</title>
+    <!-- <link rel="manifest" href="manifest.json" /> -->
+    <link rel="icon" type="image/x-icon" href="images/filled_circle.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+    <main>
+        <nav id="topnav">
+            <div>
+                <img src="images\filled_circle.png" alt="Triva Logo." id="top_logo" />
+            </div>
+            <nav id="topnav-links">
+                <div><a href="main.html">Home</a></div>
+                <div id="quiz_button"><a href="#">Quizzes</a></div>
+                <div id="topnav-middlespace"></div>
+                <div id="project_button"><a href="projects.html">Projects</a></div>
+                <div id="login_button"><a href="login.html" class="insert_username">Log In</a></div>
+            </nav>
+        </nav> 
+        <form id="creationofquizform">
+            <div id="createquiz-section1">
+                <input id="question" value="Sample Question" name="fquestion" required>
+            </div>
+            <div id="createquiz-section2">
+                <input class="answer_quiz_creation" value="Sample Answer" name="fanswer1">
+                <input class="answer_quiz_creation" value="Sample Answer" name="fanswer2">
+                <input class="answer_quiz_creation" value="Sample Answer" name="fanswer3">
+                <input class="answer_quiz_creation" value="Sample Answer" name="fanswer4">
+                <input class="answer_quiz_creation" value="Sample Answer" name="fanswer5">
+                <input class="answer_quiz_creation" value="Sample Answer" name="fanswer6">
+                <input class="answer_quiz_creation" value="Sample Answer" name="fanswer7">
+                <input class="answer_quiz_creation" value="Sample Answer" name="fanswer8">
+            </div>
+            <div id="createquiz-section3">
+                <button id="leftarrow" class="arrow creatquiz3">⬅️</button>
+                <div>
+                    <label>Correct Answer</label>
+                    <div id="correctgrid">
+                        <input type="radio" class="creatquiz3 radiobutton" name="radio1" value="1"> <!-- checked = "checked"-->
+                        <input type="radio" class="creatquiz3 radiobutton" name="radio1" value="2">
+                        <input type="radio" class="creatquiz3 radiobutton" name="radio1" value="3">
+                        <input type="radio" class="creatquiz3 radiobutton" name="radio1" value="4">
+                        <input type="radio" class="creatquiz3 radiobutton" name="radio1" value="5">
+                        <input type="radio" class="creatquiz3 radiobutton" name="radio1" value="6">
+                        <input type="radio" class="creatquiz3 radiobutton" name="radio1" value="7">
+                        <input type="radio" class="creatquiz3 radiobutton" name="radio1" value="8">
+                    </div>
+                </div>
+                <input type="submit" id="savebutton" class="buttons creatquiz3" value="Save">
+                <button class="buttons" id="addquestion">Add Question</button>
+                <button id="rightarrow" class="arrow creatquiz3">➡️</button>
+                <button class="buttons" id="publishbutton">Publish</button>
+            </div>
+        </form>
+        <!-- overlay -->
+    </main>
+    <!-- scripts -->
+    <script src="js/local_storage_manager.js"></script>
+    <script src="js/createquiz.js"></script>
+</body>
+
+</html>

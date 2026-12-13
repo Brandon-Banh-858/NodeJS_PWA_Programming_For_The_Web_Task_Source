@@ -369,7 +369,7 @@ function signincheck(data) {
       return false;
     }
   }
-  db.run("INSERT INTO users (username, password) VALUES (?, ?)", [organised_data[0], organised_data[1]]);
+  db_better.prepare("INSERT INTO users (username, password) VALUES (?, ?)").run(organised_data[0], organised_data[1]);
   return true;
 };
 
@@ -390,9 +390,21 @@ function checkquizcreate(data) {
       return false;
     }
   }
-  db.run("INSERT INTO quizzes (name, user, published) VALUES (?, ?, 0)", [organised_data[0], userid[0]["ID"]]);
+  db_better.prepare("INSERT INTO quizzes (name, user, published) VALUES (?, ?, 0)").run(organised_data[0], userid[0]["ID"]);
+  var quizid = getRequiredData("ID", "quizzes", "where", "name", organised_data[0]);
+  console.log(quizid);
+  console.log(organised_data[0]);
+  db_better.prepare("INSERT INTO questions (quiz, question) VALUES (?, ?)").run(quizid[0]["ID"], "Sample Question");
+  var questionid = getRequiredData("ID", "questions", "where", "quiz", quizid[0]["ID"]);
+  db_better.prepare("INSERT INTO answers (answer, question, correct) VALUES ('Sample Answer', ?, 1)").run(questionid[0]["ID"]);
+  db_better.prepare("INSERT INTO answers (answer, question, correct) VALUES ('Sample Answer', ?, 0)").run(questionid[0]["ID"]);
+  db_better.prepare("INSERT INTO answers (answer, question, correct) VALUES ('Sample Answer', ?, 0)").run(questionid[0]["ID"]);
+  db_better.prepare("INSERT INTO answers (answer, question, correct) VALUES ('Sample Answer', ?, 0)").run(questionid[0]["ID"]);
+  db_better.prepare("INSERT INTO answers (answer, question, correct) VALUES ('Sample Answer', ?, 0)").run(questionid[0]["ID"]);
+  db_better.prepare("INSERT INTO answers (answer, question, correct) VALUES ('Sample Answer', ?, 0)").run(questionid[0]["ID"]);
+  db_better.prepare("INSERT INTO answers (answer, question, correct) VALUES ('Sample Answer', ?, 0)").run(questionid[0]["ID"]);
+  db_better.prepare("INSERT INTO answers (answer, question, correct) VALUES ('Sample Answer', ?, 0)").run(questionid[0]["ID"]);
   return true;
-
 }
 
 app.get(`/api/quizcreation`, async (req, res) => {
@@ -427,6 +439,66 @@ function quiznamedata(data) {
 app.get(`/api/quiznamedata`, async (req, res) => {
   res.send(quiznamedata(
     req.query.thequiznamedata
+  ));
+});
+
+function quiziddata(data) {
+  var quiz_id = getRequiredData("SELECT ID FROM quizzes WHERE name = '" + data + "'", "", "custom")
+  return quiz_id[0]["ID"].toString();
+}
+
+app.get(`/api/quiziddata`, async (req, res) => {
+  res.send(quiziddata(
+    req.query.thequiziddata
+  ));
+});
+
+function quizquestiondata(data) {
+  var organised_data = data.split("||||||||||||||||||||||||||||||||||||||||||||||||||");
+  var questions_ids = getRequiredData("SELECT ID, question FROM questions WHERE quiz = " + organised_data[0], "", "custom");
+  var questions_data = questions_ids[parseInt(organised_data[1]) - 1];
+  let mainstring = "";
+  mainstring += questions_data["ID"] + "||||||||||||||||||||||||||||||||||||||||||||||||||" + questions_data["question"];
+
+  var answers_id = getRequiredData("SELECT correct, answer FROM answers WHERE question = " + questions_data["ID"] + " ORDER BY ID ASC", "", "custom");
+  for (let answers_data of answers_id) {
+    mainstring += "##################################################" + answers_data["correct"] + "||||||||||||||||||||||||||||||||||||||||||||||||||" + answers_data["answer"];
+  }
+  // question_id | question_name # answer name1 | answer correct1 # .... 8
+  return mainstring;
+}
+
+app.get(`/api/questiondata`, async (req, res) => {
+  res.send(quizquestiondata(
+    req.query.thequestiondata
+  ));
+});
+
+function updatequestion(data) {
+  var organised_data = data.split("||||||||||||||||||||||||||||||||||||||||||||||||||");
+  //[newname, id]
+  db_better.prepare("UPDATE questions SET question = ? WHERE ID = " + organised_data[1]).run(organised_data[0]);
+  console.log(organised_data);
+}
+
+app.get(`/api/updatequestion`, async (req, res) => {
+  res.send(updatequestion(
+    req.query.questiondata
+  ));
+});
+
+
+function updateanswers(data) {
+  var organised_data = data.split("||||||||||||||||||||||||||||||||||||||||||||||||||");
+  //[answer, position, questionid]
+  var answers_list = getRequiredData("SELECT ID FROM answers WHERE question = " + organised_data[2], "", "custom");
+  var the_answer_data = answers_list[parseInt(organised_data[1]) - 1];
+  db_better.prepare("UPDATE answers SET answer = '" + organised_data[0] + "' WHERE ID = " + the_answer_data["ID"]).run();
+}
+
+app.get(`/api/updateanswer`, async (req, res) => {
+  res.send(updateanswers(
+    req.query.answerdata
   ));
 });
 

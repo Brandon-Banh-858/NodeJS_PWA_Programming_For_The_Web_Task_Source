@@ -14,7 +14,7 @@ function insertquiz(e) {
   e.preventDefault();
 
   var formData = new FormData(document.getElementById("createquizform"));
-  for (single_quizname of formData.entries()) {
+  for (let single_quizname of formData.entries()) {
     quizname = single_quizname[1];
   }
 
@@ -27,7 +27,8 @@ function insertquiz(e) {
       console.log("success");
       // acc details to localstorage
       localStorage.setItem("selectedQuiz", quizname);
-      window.location.reload();
+      localStorage.setItem("selectedQuestion", "1");
+      window.location.href = "createquiz.html";
     }
   })
 }

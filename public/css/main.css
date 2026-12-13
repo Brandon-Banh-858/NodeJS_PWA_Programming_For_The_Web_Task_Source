@@ -366,4 +366,112 @@ body {
 #createquizoverlay {
     display: "";
 }
+
+/* creation of quiz */
+
+#createquiz-section1 {
+    align-items: center;
+    text-align: center;
+}
+
+#question {
+    display: inline-block;
+    width: 80vw;
+    height: 100px;
+    padding: auto;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    /* vertical-align: middle; */
+    text-align: center;
+    margin: auto;
+    margin-top: 50px;
+    border-style: solid;
+    border-radius: 10px;
+    border-color: #71A9F7;
+    border-width: 5px;
+    font-size: 20px;
+    max-lines: 3;
+    overflow: auto;
+    background-color: transparent;
+}
+
+#createquiz-section2 {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: auto;
+    text-align: center;
+    /* left: calc(50vw - 500px); */
+    padding-top: 20px;
+    width: 100vw;
+}
+
+.answer_quiz_creation {
+    text-align: center;
+    height: 80px;
+    margin: 40px;
+    margin-left: 40px;
+    margin-right: 40px;
+    background-color: #C6D8FF;
+    border-color: #71A9F7;
+    border-radius: 5px;
+    border-width: 3px;
+    border-style: solid;
+}
+
+#createquiz-section3 {
+    position: relative;
+    display: flex;
+    background-color: #C6D8FF;
+    border-color: #0B5FD5;
+    border-width: 2px;
+    border-style: solid;
+    margin-top: 20px;
+    height: 100px;
+    align-items: center;
+    justify-content: center;
+}
+
+.arrow {
+    background-color: transparent;
+    border-color: transparent;
+    font-size: 50px;
+    cursor: pointer;
+}
+
+#leftarrow {
+    left: 10px;
+}
+
+#rightarrow {
+    right: 10px;
+}
+
+.creatquiz3 {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#correctgrid {
+    display: grid;
+    grid-template-columns: 30px 30px 30px 30px;
+    width: 120px;
+}
+.radiobutton {
+    width: 13px;
+    margin-left: 6px;
+}
+
+#savebutton {
+    font-size: min(30px, 1.8vw);
+}
+
+#publishbutton {
+    font-size: min(30px, 1.8vw);
+}
+
+#addquestion {
+    font-size: min(30px, 1.8vw);
+}
+
 /* #EBF1FF, #C6D8FF, #71A9F7, #3D8AF5, #0B5FD5 */
