@@ -32,7 +32,13 @@ function update_system() {
                     document.getElementById("project-section1").insertBefore(quizobject, document.getElementById("createquiz"));
                 });
             };
-        }
+        };
+        //Click -> send to quiz
+        for (let quiz_item of document.getElementsByClassName("quiz_item")) {
+            if (quiz_item.getAttribute("id") == null) {
+                quiz_item.addEventListener("click", send_to_quiz);
+            };
+        };
     };
 
     //createquiz.html

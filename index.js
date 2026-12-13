@@ -414,7 +414,7 @@ app.get(`/api/quizcreation`, async (req, res) => {
 });
 
 function quizdata(data) {
-  var list_of_quizzes = getRequiredData("SELECT quizzes.ID FROM quizzes INNER JOIN users ON quizzes.user=users.ID WHERE users.username = '" + data + "'", "", "custom");
+  var list_of_quizzes = getRequiredData("SELECT quizzes.ID FROM quizzes INNER JOIN users ON quizzes.user=users.ID WHERE users.username = '" + data + "' ORDER BY quizzes.ID ASC", "", "custom");
   var list_of_quizzes_string = "";
   for (let quiz_names of list_of_quizzes) {
     list_of_quizzes_string += quiz_names["ID"];

@@ -24,7 +24,9 @@ function insertquiz(e) {
       alert("This quiz name has already been used.");
     }
     else {
-      console.log("success");
+      co
+      
+      nsole.log("success");
       // acc details to localstorage
       localStorage.setItem("selectedQuiz", quizname);
       localStorage.setItem("selectedQuestion", "1");
@@ -33,11 +35,26 @@ function insertquiz(e) {
   })
 }
 
+function send_to_quiz(e) {
+    e.preventDefault();
+
+    alert(e);
+}
+
 document.getElementById("addquiz").addEventListener("click", createQuiz);
 
 document.getElementById("cancelbutton").addEventListener("click", uncreateQuiz);
 
 document.getElementById("createquizform").addEventListener("submit", insertquiz);
+
+// for (let quiz_item of document.getElementsByClassName("quiz_item")) {
+//     console.log(quiz_item.getAttribute("id"));
+//     if (quiz_item.getAttribute("id") == null) {
+//         quiz_item.addEventListener("click", send_to_quiz);
+//     };
+// };
+
+
 
 window.addEventListener("load", (event) => {
     uncreateQuiz();
