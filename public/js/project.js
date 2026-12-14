@@ -24,9 +24,7 @@ function insertquiz(e) {
       alert("This quiz name has already been used.");
     }
     else {
-      co
-      
-      nsole.log("success");
+    //   console.log("success");
       // acc details to localstorage
       localStorage.setItem("selectedQuiz", quizname);
       localStorage.setItem("selectedQuestion", "1");
